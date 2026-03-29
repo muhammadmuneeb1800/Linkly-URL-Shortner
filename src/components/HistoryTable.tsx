@@ -160,7 +160,7 @@ export function HistoryTable() {
   return (
     <section className="mx-auto mt-10 w-full max-w-6xl px-3 pb-16 md:mt-14">
       <div className="relative rounded-2xl bg-[#121B2D]/90 shadow-[0_14px_40px_rgba(1,7,20,0.45)]">
-        <div className="hidden items-center justify-between border-b border-[#1B2742] px-6 py-5 md:flex">
+        <div className="hidden items-center justify-between border-b border-[#1B2742] px-6 py-5 lg:flex">
           <h2 className="text-xl font-semibold text-[#dbe3f7]">History ({rows.length})</h2>
           {isAuthenticated ? (
             <div ref={filterRef} className="relative">
@@ -223,11 +223,11 @@ export function HistoryTable() {
           )}
         </div>
 
-        <div className="border-b border-[#1B2742] px-5 py-4 md:hidden">
+        <div className="border-b border-[#1B2742] px-5 py-4 lg:hidden">
           <h2 className="text-sm font-semibold text-[#dbe3f7]">Shorten Links</h2>
         </div>
 
-        <div className="md:hidden">
+        <div className="lg:hidden">
           <ul className="divide-y divide-[#1B2742] bg-[#0F1727]">
             {isLoading &&
               Array.from({ length: 4 }).map((_, index) => (
@@ -364,7 +364,7 @@ export function HistoryTable() {
           </ul>
         </div>
 
-        <div className="hidden overflow-x-auto md:block">
+        <div className="hidden overflow-x-auto lg:block">
           <table className="w-full min-w-215 text-left text-sm">
             <thead className="border-b border-[#1B2742] bg-[#101828] text-[#9fb0d6]">
               <tr>

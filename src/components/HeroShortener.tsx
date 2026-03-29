@@ -57,10 +57,17 @@ export function HeroShortener() {
           <Button
             onClick={onShorten}
             disabled={isSubmitting}
-            className="h-11 min-w-34"
+            className="h-11 min-w-13 px-0 sm:min-w-34 sm:px-6"
             aria-label="Shorten URL"
           >
-            {isSubmitting ? 'Shortening...' : 'Shorten Now!'}
+            {isSubmitting ? (
+              '...'
+            ) : (
+              <>
+                <span className="text-xl leading-none sm:hidden">&#8594;</span>
+                <span className="hidden sm:inline">Shorten Now!</span>
+              </>
+            )}
           </Button>
         </div>
 

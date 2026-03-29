@@ -143,15 +143,15 @@ export function Header() {
           <div ref={menuRef} className="relative">
             <button
               type="button"
-              className="inline-flex h-14 items-center gap-3 rounded-full border border-[#344d81] bg-[#18253c]/90 px-5 text-[#d7dff1] focus:outline-none"
+              className="inline-flex h-12 items-center gap-2 rounded-full border border-[#344d81] bg-[#18253c]/90 px-4 text-[#d7dff1] focus:outline-none md:h-14 md:gap-3 md:px-5"
               onClick={() => setIsMenuOpen((open) => !open)}
               aria-label="Open user menu"
             >
               <div className="text-left leading-tight">
-                <p className="text-xs text-[#b5c3de]">Welcome</p>
-                <p className="max-w-32 truncate text-2xl font-semibold text-[#f0f5ff] md:max-w-40 md:text-[2.1rem]">{user?.name}</p>
+                <p className="text-[11px] text-[#b5c3de]">Welcome</p>
+                <p className="max-w-24 truncate text-xl font-semibold text-[#f0f5ff] md:max-w-36 md:text-2xl">{user?.name}</p>
               </div>
-              <ChevronDown size={16} className={`text-[#8ea0c7] transition ${isMenuOpen ? 'rotate-180' : ''}`} />
+              <ChevronDown size={15} className={`text-[#8ea0c7] transition ${isMenuOpen ? 'rotate-180' : ''}`} />
             </button>
 
             {isMenuOpen && (
@@ -177,7 +177,7 @@ export function Header() {
                 setIsNotificationsOpen((open) => !open);
                 setNotifications((current) => current.map((item) => ({ ...item, read: true })));
               }}
-              className="relative inline-flex h-14 w-14 items-center justify-center rounded-full bg-[#1f56e5] text-white shadow-[0_0_18px_rgba(31,86,229,0.55)] focus:outline-none"
+              className="relative inline-flex h-12 w-12 items-center justify-center rounded-full bg-[#1f56e5] text-white shadow-[0_0_18px_rgba(31,86,229,0.55)] focus:outline-none md:h-14 md:w-14"
               aria-label="Notifications"
             >
               <Bell size={18} />
