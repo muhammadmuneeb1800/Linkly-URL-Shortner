@@ -85,7 +85,13 @@ export function Header() {
 
   return (
     <header className="flex items-center justify-between gap-3 py-5 lg:gap-5 lg:py-7">
-      <BrandLogo />
+      {isAuthenticated && pathname === '/' ? (
+        <div className="hidden lg:block">
+          <BrandLogo />
+        </div>
+      ) : (
+        <BrandLogo />
+      )}
 
       {!isAuthenticated ? (
         <div className="flex items-center gap-3">
@@ -142,8 +148,8 @@ export function Header() {
               aria-label="Open user menu"
             >
               <div className="text-left leading-tight">
-                <p className="text-[31px] text-[#b5c3de]">Welcome</p>
-                <p className="max-w-32 truncate text-[28px] font-semibold text-[#f0f5ff] md:max-w-40 md:text-[33px]">{user?.name}</p>
+                <p className="text-xs text-[#b5c3de]">Welcome</p>
+                <p className="max-w-32 truncate text-2xl font-semibold text-[#f0f5ff] md:max-w-40 md:text-[2.1rem]">{user?.name}</p>
               </div>
               <ChevronDown size={16} className={`text-[#8ea0c7] transition ${isMenuOpen ? 'rotate-180' : ''}`} />
             </button>
