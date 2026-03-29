@@ -85,13 +85,7 @@ export function Header() {
 
   return (
     <header className="flex items-center justify-between gap-3 py-5 lg:gap-5 lg:py-7">
-      {isAuthenticated && pathname === '/' ? (
-        <div className="hidden lg:block">
-          <BrandLogo />
-        </div>
-      ) : (
-        <BrandLogo />
-      )}
+      <BrandLogo />
 
       {!isAuthenticated ? (
         <div className="flex items-center gap-3">
