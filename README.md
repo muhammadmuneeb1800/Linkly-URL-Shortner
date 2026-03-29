@@ -1,36 +1,116 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Linkly
 
-## Getting Started
+Linkly is a full-stack URL shortener built with Next.js App Router, TypeScript, and Redux Toolkit.
 
-First, run the development server:
+It includes:
+- Authentication (register, login, logout)
+- URL shortening and redirect handling
+- Guest mode with usage limits
+- Link history, status toggle, delete actions
+- QR code generation and copy-to-clipboard support
+
+## Tech Stack
+
+- Next.js 16 (App Router)
+- TypeScript
+- Redux Toolkit + React Redux
+- Tailwind CSS v4
+- Lucide React icons
+
+## Project Structure
+
+- `app/`: App Router pages and API routes
+- `src/api/server/`: Server domain logic for auth and links
+- `src/store/`: Redux store and slices
+- `src/hooks/`: Feature hooks (`useAuth`, `useLinks`)
+- `src/components/`: UI and feature components
+- PostgreSQL persistence via `DATABASE_URL`
+- `public/images/bg.png`: Background image asset
+
+Detailed architecture and flow documentation:
+- `docs/PROJECT_INSTRUCTIONS.md`
+
+## Local Setup
+
+1. Install dependencies
+
+```bash
+npm install
+```
+
+2. Start development server
 
 ```bash
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+3. Open the app
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+```text
+http://localhost:3000
+```
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+## Build and Production Check
 
-## Learn More
+Run a production build:
 
-To learn more about Next.js, take a look at the following resources:
+```bash
+npm run build
+```
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+Start production server:
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+```bash
+npm run start
+```
 
-## Deploy on Vercel
+## Environment Variables
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+Required and optional variables:
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+- `DATABASE_URL` (required)
+
+- `NEXT_PUBLIC_APP_URL`
+- `APP_URL`
+
+If not set, the app falls back to:
+
+```text
+http://localhost:3000
+```
+
+## Key Functional Behavior
+
+- Guest users are tracked by an in-memory guest id on the client runtime.
+- Guest users can create up to 5 short links.
+- Logged-in users have no link creation limit.
+- Duplicate URLs are blocked per owner scope.
+- Short links resolve from `/s/{code}`.
+- QR and copy actions use absolute URLs.
+
+## Scripts
+
+- `npm run dev`: Start development server
+- `npm run build`: Build for production
+- `npm run start`: Start production server
+- `npm run lint`: Run ESLint
+
+## Troubleshooting
+
+1. If links do not persist as expected:
+: Verify `DATABASE_URL` points to a reachable PostgreSQL instance.
+
+2. If copied URLs are relative or wrong:
+: Set `NEXT_PUBLIC_APP_URL` for your environment.
+
+3. If login resets after browser refresh:
+: This is expected in non-persistent runtime auth mode.
+
+4. If QR does not open correctly on mobile:
+: Confirm your app URL variable points to a reachable host.
+
+## Notes for Developers
+
+- API route handlers are intentionally thin and delegate to domain logic in `src/api/server/`.
+- UI state and API error handling is centralized through Redux thunks.
+- Copy operations include Clipboard API support with fallback behavior.
